@@ -3,17 +3,24 @@ import Product from "../models/product.js"
 // creating product
 export const createProduct = async (req, res) => {
     try {
-        const name = req.body.name
-        const price = req.body.price
-        const description = req.body.description
-        const category =req.bdy.category
-        const result = await Product.create({
-            name: name,
+        const{name,description,price,category,brand}=req.body;
+        // const userId=req.id;
+        if(!name||!description||!price||!category||!brand){
+            return res.status(400).json({
+                success:false,
+                message:"All fields are required!!"
+            })
+        }
 
-            price: price,
-            description: description
+        const result = await Product.create({
+            name,
+            description,
+            category,
+            brand,
+            price,
+        
         })
-        res.json({
+        res.status(200).json({
             message: "Product create",
             data: result
 
@@ -185,96 +192,3 @@ export const deleteProductN = async (req, res) => {
 
 
 
-
-// import { category } from "../models/category.js"
-// import { product } from "../models/product.js"
-
-
-// export const addProduct= async (req,res)=>{
-//     try{
-//         const{name,price,brand,quantity,category}=req.body
-//         const data= await product.create({
-//             name:name,
-//             brand:brand,
-//             price:price,
-//             quantity:quantity,
-//             category:category
-//         })
-//         res.status(200).json({
-//             message:"Product Added SuccessFully!!",
-//             result:data
-//         })
-
-//     }catch(error){
-//          console.log("error occured to create user", error.message);
-//         res.status(400).json({
-//             message:"Failed to add",
-//             error:error.message
-//         })
-
-//     }
-// }
-
-
-
-
-// export const getProduct=async(req,res)=>{
-//     try{
-        
-//         const data= await product.find().populate("category")
-
-
-//         res.status(200).json({
-//             message:"Here products:",
-//             result:data
-//         })
-
-//     }catch(error){
-//         console.log("Cannot get the product")
-//         return res.status(400).json({
-//             message:"Error  Occured!!",
-//             error:error.message
-//         })
-
-//     }
-// }
-
-
-
-
-// export const updateProduct=async(req,res)=>{
-//     try{
-//         const id =req.params.id
-//         const result= await product.findByIdAndUpdate(id,{new:true})
-//         return res.status(200).json({
-//             message:"Updated Successfully",
-//             data:result
-
-//         })
-
-//     }catch(error){
-//         return res.status(400).json({
-//             message:"Error to update",
-//             error:error.message
-//         })
-
-//     }
-// }
-
-
-// export const deleteProduct=async(req,res)=>{
-//     try{
-//         const id=req.params.id
-//         const result=await product.findByIdAndDelete(id)
-//         return res.status(200).json({
-//             message:"Deleted SuccessFully!!"
-//         })
-
-//     }catch(error){
-//         return res.status(400).json({
-//             message:"Cannot Delete",
-//             error:error.message
-//         })
-
-//     }
-// }

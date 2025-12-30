@@ -8,10 +8,10 @@ import Otp from '../models/otp.js';
 // REGISTER
 export const register = async (req, res) => {
     try {
-        const { name, email, password, phone } = req.body;
+       const{firstName, lastName, email, password, phone}=req.body;
 
         // Check if user exists
-        const exist = await User.findOne({ email });
+        const exist= await User.findOne({ email });
         if (exist) {
             return res.status(400).json({ msg: "Email already registered" });
         }
@@ -22,9 +22,10 @@ export const register = async (req, res) => {
 
         // await User.save();
         const newUser = await User.create({
-            name,
+            firstName,
+            lastName,
             email,
-            password: hashed,
+            password:hashed,
             phone,
             role: "USER"
         })
@@ -49,6 +50,7 @@ export const register = async (req, res) => {
             })
         }
 
+        console.log(email)
 
         await sendMail(otp, email)
         return res.status(200).json({
@@ -56,7 +58,7 @@ export const register = async (req, res) => {
             data
         })
         //  return res.status(201).json({
-        //     msg: "Registration successful",
+        //     message: "Registration successful",
         //     userId: newUser._id
         // })
 
@@ -64,7 +66,9 @@ export const register = async (req, res) => {
 
 
     } catch (error) {
-        res.status(500).json({ message: "register error", error });
+        res.status(500).json({
+             message: "register error", 
+             error:error.message });
     }
 };
 
@@ -89,13 +93,14 @@ export const login = async (req, res) => {
 
         // Create token
         const payload = {
-            email: userExist[0].email,
-            phone: userExist[0].phone,
-            fullname: userExist[0].fulLname,
-            role: userExist[0].role,
-            isVerified: userExist[0].isVerified
+            id: user._id,
+            email: user.email,
+            phone: user.phone,
+            fullname: user.firstName + ' ' + user.lastName,
+            role: user.role,
+            isVerified: user.isVerified
         }
-        const token = jwt.sign(payload, "secretpassword")
+        const token = jwt.sign(payload, "thisissecretpassword")
 
         res.cookie('authToken', token)
         return res.status(200).json({

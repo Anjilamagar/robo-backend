@@ -1,12 +1,16 @@
 import mongoose from 'mongoose';
 
 const Product = new mongoose.model('product', new mongoose.Schema({
+    userId:{type:mongoose.Schema.Types.ObjectId,
+        ref:"User"},
     name: { type: String, required: true },
     description: { type: String, required: true },
     price: { type: Number, required: true },
-    category: { type: mongoose.Schema.Types.ObjectId, ref: 'category' }
+    category: { type:String },
+    brand:{type:String}
+
 }, {
-    tmestamp: true
+    timestamps: true
 }));
 
 export default Product;

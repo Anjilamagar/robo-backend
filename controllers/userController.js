@@ -11,7 +11,7 @@ export const createuser = async (req, res) => {
             email: email,
             phone: "9845689988",
             password: password,
-            fullname: fullname
+            fullname: fullname,
         })
         res.json({
             message: "user created",

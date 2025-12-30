@@ -2,17 +2,17 @@
 export const Validators = {
 
     register(req, res, next) {
-        const { name, email, password, phone } = req.body;
+        const { firstName, lastName, email, password, phone } = req.body;
 
         // 1) Empty field check
-        if (!name || !email || !password || !phone) {
+        if (!firstName || !lastName || !email || !password || !phone) {
             return res.status(400).json({ message: "All fields are required" });
         }
 
         // 2) Name validation (only letters & spaces)
         const nameRegex = /^[A-Za-z\s]+$/;
-        if (!nameRegex.test(name.trim())) {
-            return res.status(400).json({ message: "Name must contain only letters" });
+        if (!nameRegex.test(firstName.trim()) || !nameRegex.test(lastName.trim())) {
+            return res.status(400).json({ message: "First and last name must contain only letters" });
         }
 
         // 3) Email validation

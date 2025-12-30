@@ -1,48 +1,35 @@
 import express from 'express'
 import connectdb from './config/db.js';
+import {configDotenv} from 'dotenv';
 import authroutes from './routes/authroutes.js'
-import { configDotenv } from 'dotenv';
+import contactroutes from './routes/contactroutes.js'
+import cors from 'cors'
+import productRoutes from './routes/productRoutes.js'
+import cartRoutes from './routes/cartRoutes.js'
 import seedAdmin from './AdminSeed.js';
 
 
-// const express = require("express");
-// const cors = require("cors");
-// const connectDB = require("./config/db");
-// const authRoutes = require("./routes/authRoutes");
-
 const app = express();
+app.use(cors());
 configDotenv()
 
-// app.use(cors());
+
 
 app.use(express.json());
 
+
+
+
+
 connectdb();
 
-// app.use("/api/auth", authRoutes);
-
-
-
-
-// const express = require("express");
-// const cors = require("cors");
-// const connectDB = require("./config/db");
-// const authRoutes = require("./routes/authRoutes");
-
-// const app = express();
-
-// app.use(cors());
-// app.use(express.json());
-
-// connectDB();
-
-// mongoose.connection.once("open", () => {
-//     seedAdmin();
-// });
 
 app.use("/auth", authroutes);
-// app.use("/product", productRoutes)
+app.use("/product", productRoutes)
+app.use('/cart',cartRoutes)
 
+
+app.use("/contact",contactroutes)
 app.listen(5000, () => {
     console.log("Server running on port 5000")
 })
