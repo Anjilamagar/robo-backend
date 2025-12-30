@@ -3,8 +3,12 @@ import connectdb from './config/db.js';
 import authroutes from './routes/authroutes.js'
 import { configDotenv } from 'dotenv';
 import seedAdmin from './AdminSeed.js';
+import { isLoggedIn } from './middleware/isLoggedIn.js';
+// import cors from 'cors'
+import productRoutes from './routes/productRoutes.js'
+import cors from 'cors'
 
-
+import cartRoute from './routes/cartroute.js'
 // const express = require("express");
 // const cors = require("cors");
 // const connectDB = require("./config/db");
@@ -13,7 +17,11 @@ import seedAdmin from './AdminSeed.js';
 const app = express();
 configDotenv()
 
-// app.use(cors());
+app.use(cors({
+  origin: 'http://localhost:5173',
+  credentials: true
+}));
+
 
 app.use(express.json());
 
@@ -32,6 +40,7 @@ connectdb();
 // const app = express();
 
 // app.use(cors());
+app.use(cors())
 // app.use(express.json());
 
 // connectDB();
@@ -41,7 +50,8 @@ connectdb();
 // });
 
 app.use("/auth", authroutes);
-// app.use("/product", productRoutes)
+app.use("/product", productRoutes)
+app.use("/cart", isLoggedIn, cartRoute)
 
 app.listen(5000, () => {
     console.log("Server running on port 5000")

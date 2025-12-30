@@ -6,7 +6,7 @@ export const createProduct = async (req, res) => {
         const name = req.body.name
         const price = req.body.price
         const description = req.body.description
-        const category =req.bdy.category
+        // const category =req.bdy.category
         const result = await Product.create({
             name: name,
 
