@@ -27,10 +27,10 @@ export const Validators = {
         }
 
         // 5) Phone validation (10 digits)
-        const phoneRegex = /^[0-9]{10}$/;
-        if (!phoneRegex.test(phone)) {
-            return res.status(400).json({ message: "Phone number must be 10 digits" });
-        }
+        // const phoneRegex = /^[0-9]{10}$/;
+        // if (!phoneRegex.test(phone)) {
+        //     return res.status(400).json({ message: "Phone number must be 10 digits" });
+        // }
 
         next();
     }

@@ -1,12 +1,16 @@
 import express from "express";
-import { Validators } from "../middleware/validation.js";
-import { register } from "../controllers/authcontroller.js";
-import { verifyOtp } from "../controllers/verifyOTPController.js";
+import { login, signup, forgotPassword, resetPassword, adminLogin, adminForgotPassword } from "../controllers/authcontroller.js";
 
 const router = express.Router();
 
-router.post("/register", Validators.register, register);
-// router.post("/verify-otp", verifyOtp);
+// Regular user routes
+router.post("/signup", signup);
+router.post("/login", login);
+router.post("/forgot-password", forgotPassword);
+router.post("/reset-password", resetPassword);
 
+// Admin routes - separate endpoints for admin
+router.post("/admin/login", adminLogin);
+router.post("/admin/forgot-password", adminForgotPassword);
 
 export default router;

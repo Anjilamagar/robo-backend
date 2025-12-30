@@ -1,5 +1,5 @@
 import express from 'express'
-import user from '../models/user.js'
+import User from '../models/usermodel.js'
 import { createuser, finduser } from '../controllers/usercontroller.js'
 
 const router = express.Router()
